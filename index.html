@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>熊熊饭店 - 点菜小程序</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <h1><i class="fas fa-utensils"></i> 熊熊饭店</h1>
+            <div class="header-actions">
+                <button class="btn btn-primary" onclick="showAddDishModal()">
+                    <i class="fas fa-plus"></i> 添加菜品
+                </button>
+                <button class="btn btn-secondary" onclick="showOrderSummary()">
+                    <i class="fas fa-shopping-cart"></i> 查看菜单
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- 菜品分类导航 -->
+        <nav class="category-nav">
+            <button class="category-btn active" data-category="all">全部</button>
+            <button class="category-btn" data-category="noodles">面类</button>
+            <button class="category-btn" data-category="stir-fry">熊熊小炒</button>
+            <button class="category-btn" data-category="cold-dishes">熊熊凉菜</button>
+            <button class="category-btn" data-category="soup">熊熊汤</button>
+        </nav>
+
+        <!-- 菜品展示区域 -->
+        <main class="menu-section">
+            <div class="menu-grid" id="menuGrid">
+                <!-- 菜品将通过JavaScript动态加载 -->
+            </div>
+        </main>
+
+        <!-- 添加菜品模态框 -->
+        <div class="modal" id="addDishModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>添加新菜品</h3>
+                    <button class="close-btn" onclick="closeAddDishModal()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="addDishForm">
+                        <div class="form-group">
+                            <label for="dishName">菜品名称</label>
+                            <input type="text" id="dishName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dishCategory">菜品分类</label>
+                            <select id="dishCategory" required>
+                                <option value="noodles">面类</option>
+                                <option value="stir-fry">熊熊小炒</option>
+                                <option value="cold-dishes">熊熊凉菜</option>
+                                <option value="soup">熊熊汤</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="dishPrice">亲亲数量</label>
+                            <input type="number" id="dishPrice" step="1" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="dishDescription">菜品描述</label>
+                            <textarea id="dishDescription" rows="3"></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="closeAddDishModal()">取消</button>
+                            <button type="submit" class="btn btn-primary">添加菜品</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- 订单摘要模态框 -->
+        <div class="modal" id="orderModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>我的菜单</h3>
+                    <button class="close-btn" onclick="closeOrderModal()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div id="orderItems">
+                        <!-- 订单项目将通过JavaScript动态加载 -->
+                    </div>
+                    <div class="order-total">
+                        <strong>总计: 💋 <span id="totalPrice">0</span> 个亲亲</strong>
+                    </div>
+                    <div class="order-actions">
+                        <button class="btn btn-danger" onclick="clearOrder()">清空菜单</button>
+                        <button class="btn btn-primary" onclick="placeOrder()">下单</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
